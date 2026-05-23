@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Presidents Cup</title>
+
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Segoe UI", Arial, sans-serif;
+      background: #f4f4f6;
+      color: #1f2a44;
+    }
+
+    /* RULES POPUP */
+.rules-wrapper {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  position: relative;
+}
+
+.rules-btn {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #0b1d3a;
+  color: #fff;
+  font-size: 14px;
+  font-weight: bold;
+  border: none;
+  cursor: pointer;
+  line-height: 22px;
+}
+
+.rules-popup {
+  position: absolute;
+  top: 32px;
+  left: 0;
+  width: 280px;
+  background: #fff;
+  color: #1f2a44;
+  border-radius: 8px;
+  padding: 15px;
+  box-shadow: 0 6px 16px rgba(0,0,0,0.15);
+  font-size: 14px;
+  text-align: left;
+  display: none;
+  z-index: 100;
+}
+
+.rules-popup h5 {
+  margin-bottom: 8px;
+  font-size: 15px;
+}
+
+.rules-popup ul {
+  padding-left: 18px;
+}
+
+.rules-wrapper:hover .rules-popup {
+  display: block;
+}
+
+/* Mobile tap support */
+.rules-wrapper.active .rules-popup {
+  display: block;
+}
+
+/* PREVIOUS WINNER – SPINNING TROPHY */
+.previous-winner {
+  position: absolute;
+  top: 20px;
+  right: 25px;
+  background: linear-gradient(135deg, #1b5e20, #2e7d32);
+  border-radius: 14px;
+  padding: 14px 16px;
+  width: 220px;
+  color: #fff;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+  z-index: 10;
+}
+
+.previous-winner h6 {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  opacity: 0.9;
+  margin-bottom: 6px;
+}
+
+.trophy-container {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.trophy {
+  font-size: 38px;
+  color: #7fff00;
+  animation: spinTrophy 6s linear infinite;
+}
+
+@keyframes spinTrophy {
+  from { transform: rotateY(0deg); }
+  to { transform: rotateY(360deg); }
+}
+
+.winner-text {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.previous-winner ul {
+  margin-top: 8px;
+  padding-left: 16px;
+  font-size: 13px;
+  line-height: 1.4;
+  opacity: 0.95;
+}
+    /* HERO */
+    .hero {
+      background: url("Hero.HTML.jpg") center/cover no-repeat;
+      height: 340px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(0,0,0,0.25);
+    }
+
+    .hero-content {
+      position: relative;
+      color: #fff;
+    }
+
+    .hero h1 {
+      font-size: 48px;
+      letter-spacing: 2px;
+      margin-bottom: 10px;
+    }
+
+    .hero h2 {
+      font-size: 26px;
+      font-weight: 700;
+    }
+
+    .red { color: #c62828; }
+    .green { color: #2e7d32; }
+
+    /* HERO COUNTDOWN */
+    #hero-countdown {
+      font-family: 'Segoe UI', sans-serif;
+      font-weight: 700;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.6);
+      margin-top: 20px;
+      font-size: 28px;
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .timer-red { color: #ff5252; }
+    .timer-green { color: #7fff00; }
+
+    /* NAV */
+    nav {
+      background: #0b1d3a;
+      padding: 14px 0;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      justify-content: center;
+      gap: 50px;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      color: #fff;
+      text-decoration: none;
+      font-size: 18px;
+      padding-bottom: 4px;
+    }
+
+    nav a.active {
+      border-bottom: 3px solid #fff;
+    }
+
+    /* CONTENT */
+    .content {
+      max-width: 1100px;
+      margin: 60px auto;
+      text-align: center;
+    }
+
+    .content h3 {
+      font-size: 36px;
+      margin-bottom: 12px;
+    }
+
+    .content h4 {
+      font-size: 22px;
+      margin: 25px 0;
+      font-weight: 700;
+    }
+
+    /* TEAMS */
+    .teams {
+      display: flex;
+      justify-content: center;
+      gap: 120px;
+      flex-wrap: wrap;
+    }
+
+    .team {
+      width: 260px;
+    }
+
+    .logo {
+      width: 200px;
+      height: 200px;
+      margin: 0 auto 20px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 64px;
+      font-weight: bold;
+      color: #fff;
+    }
+
+    .stripes { background: linear-gradient(135deg, #0b3c78, #c62828); }
+    .solids { background: #1b5e20; }
+
+    .team-name {
+      color: #fff;
+      font-size: 20px;
+      font-weight: 700;
+      padding: 12px;
+      margin-top: 10px;
+    }
+
+    .team-name.stripes { background: #0b3c78; }
+    .team-name.solids { background: #1b5e20; }
+
+    /* ROSTERS */
+    .rosters {
+      display: flex;
+      justify-content: center;
+      gap: 120px;
+      flex-wrap: wrap;
+      margin-top: 40px;
+    }
+
+    .roster-card {
+      width: 260px;
+      background: #fff;
+      border-radius: 8px;
+      padding: 20px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+    }
+
+    .roster-card h5 {
+      font-size: 20px;
+      margin-bottom: 15px;
+    }
+
+    .roster-card ul {
+      list-style: none;
+      text-align: left;
+    }
+
+    .roster-card li {
+      padding: 8px 0;
+      border-bottom: 1px solid #eee;
+      font-size: 16px;
+    }
+
+    .captain {
+      font-weight: 700;
+    }
+
+    /* TABLES */
+    table {
+      margin: 25px auto;
+      border-collapse: collapse;
+      width: 95%;
+      max-width: 950px;
+      font-size: 15px;
+    }
+
+    th, td {
+      padding: 10px;
+      border: 1px solid #ccc;
+    }
+
+    th {
+      background: #0b1d3a;
+      color: #fff;
+    }
+
+    tr.white td {
+      background-color: #f0f0f0;
+    }
+
+    tr.yellow td {
+      background-color: #fff8b3;
+    }
+
+    tr:nth-child(even):not(.yellow):not(.white) td {
+      background: #eee;
+    }
+
+    /* MATCHUPS COLOR THEMES */
+    .matchup-sat th {
+      background: linear-gradient(135deg, #0b3c78, #c62828);
+    }
+
+    .matchup-sun th {
+      background: #1b5e20;
+    }
+
+    footer {
+      text-align: center;
+      padding: 30px 0;
+      color: #777;
+      font-size: 14px;
+    }
+/* FLASHING HOLE (HOLE 3) */
+.flash-hole {
+  animation: holeFlash 1.2s infinite;
+}
+
+@keyframes holeFlash {
+  0% {
+    background-color: #dcedc8;
+    box-shadow: inset 0 0 0 2px #2e7d32;
+  }
+  50% {
+    background-color: #7fff00;
+    box-shadow: inset 0 0 0 3px #1b5e20;
+  }
+  100% {
+    background-color: #dcedc8;
+    box-shadow: inset 0 0 0 2px #2e7d32;
+  }
+}
+  </style>
+</head>
+
+<body>
+
+<header class="hero">
+<div class="previous-winner">
+  <h6>Previous Winners</h6>
+
+  <div class="trophy-container">
+    <span class="trophy">🏆</span>
+    <div class="winner-text">TEAM SOLIDS</div>
+  </div>
+
+  <ul>
+    <li>2025 – Team Solids</li>
+    <li>2024 – Team Stripes</li>
+    <li>2023 – Team Solids</li>
+  </ul>
+</div>
+
+  <div class="hero-content">
+    <h1>THE PRESIDENTS CUP</h1>
+    <h2><span class="red">STRIPES</span> vs <span class="green">SOLIDS</span></h2>
+    <div id="hero-countdown">
+      <span id="timer">Loading countdown...</span>
+    </div>
+  </div>
+</header>
+
+<nav>
+  <ul>
+    <li><a href="#home" class="active">Home</a></li>
+    <li><a href="#teams">Teams</a></li>
+    <li><a href="#rosters">Rosters</a></li>
+    <li><a href="#matchups-sun">Sunday Matchups</a></li>
+    <li><a href="#scorecard">Scorecard</a></li>
+  </ul>
+</nav>
+
+<main class="content" id="home">
+
+  <h3>WELCOME TO THE PRESIDENTS CUP!</h3>
+  <h4>STRIPES vs <span class="red">SOLIDS</span> <span class="green">GOLF OUTING</span></h4>
+
+  <!-- TEAMS -->
+  <section id="teams">
+    <h3>TEAMS</h3>
+    <div class="teams">
+      <div class="team">
+        <div class="logo stripes">★</div>
+        <div class="team-name stripes">TEAM STRIPES</div>
+      </div>
+      <div class="team">
+        <div class="logo solids">8</div>
+        <div class="team-name solids">TEAM SOLIDS</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ROSTERS -->
+  <section id="rosters" style="margin-top:100px;">
+    <h3>ROSTERS</h3>
+    <div class="rosters">
+      <div class="roster-card">
+        <h5 class="red">Team Stripes</h5>
+        <ul>
+          <li class="captain">Jeff (C)</li>
+          <li>Earl</li>
+          <li>Joe</li>
+          <li>MR. Plazio</li>
+	  <li>Chris</li>
+          <li>Plaz</li>
+          <li>Jimmy</li>
+          <li>Tim</li>
+        </ul>
+      </div>
+
+      <div class="roster-card">
+        <h5 class="green">Team Solids</h5>
+        <ul>
+          <li class="captain">Mark (C)</li>
+          <li>Dan</li>
+          <li>Mike</li>
+          <li>Bob</li>
+	  <li>Kotts</li>
+          <li>Donnie</li>
+          <li>Michael</li>
+          <li>Gary</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SUNDAY MATCHUPS -->
+  <section id="matchups-sun" style="margin-top:100px;">
+    <h3>
+  <span class="rules-wrapper">
+    Sunday Matchups
+    <button class="rules-btn" onclick="toggleRules(this)">i</button>
+    <div class="rules-popup">
+      <h5>Sunday Rules</h5>
+      <ul>
+        <li>Format: Scramble</li>
+        <li>1 point per hole</li>
+        <li>Ties = ½ point each</li>
+        <li>Most points wins match</li>
+	<li>1 Mulligan per player</li>
+      </ul>
+    </div>
+  </span>
+</h3>
+
+    <table class="matchup-sun">
+      <tr>
+        <th>Match Front 9</th>
+        <th>Stripes</th>
+        <th>Solids</th>
+      </tr>
+      <tr>
+        <td>Match 1</td>
+        <td>Joe/Earl</td>
+        <td>Mike/Bob</td>
+      </tr>
+      <tr>
+        <td>Match 2</td>
+        <td>Chris/Tim</td>
+        <td>Michael/Gary</td>
+      </tr>
+      <tr>
+        <td>Match 3</td>
+        <td>Plaz/Mr.Plazio</td>
+        <td>Kotts/Dan</td>
+      </tr>
+      <tr>
+        <td>Match 4</td>
+        <td>Jeff/Jimmy</td>
+        <td>Mark/Donnie</td>
+      </tr>
+    </table>
+  </section>
+</h3>
+
+    <table class="matchup-sat">
+      <tr>
+        <th>Match Back 9</th>
+        <th>Stripes</th>
+        <th>Solids</th>
+      </tr>
+      <tr>
+        <td>Match 1</td>
+        <td>Joe/Earl</td>
+        <td>Michael/Gary</td>
+      </tr>
+      <tr>
+        <td>Match 2</td>
+        <td>Chris/Tim</td>
+        <td>Mike/Bob</td>
+      </tr>
+      <tr>
+        <td>Match 3</td>
+        <td>Plaz/Mr.Plazio</td>
+        <td>Mark/Donnie</td>
+      </tr>
+      <tr>
+        <td>Match 4</td>
+        <td>Jeff/Jimmy</td>
+        <td>Dan/Kotts</td>
+      </tr>
+    </table>
+  </section>
+
+
+  <!-- SCORECARD -->
+  <section id="scorecard" style="margin-top:100px;">
+    <h3>LAKEVUE NORTH GOLF COURSE – BUTLER, PA</h3>
+
+    <!-- FRONT 9 -->
+    <h4>Front 9</h4>
+    <table>
+      <tr>
+        <th>Hole</th>
+        <th>1</th><th class="highlight-hole flash-hole">2</th><th class="highlight-hole flash-hole">3</th>
+<th class="highlight-hole flash-hole">4</th><th>5</th><th>6</th><th class="highlight-hole flash-hole">7</th><th>8</th><th>9</th>
+        <th>Out</th>
+      </tr>
+      <tr>
+        <td><strong>Par</strong></td>
+        <td>4</td><th class="highlight-hole flash-hole">3</td><td class="highlight-hole flash-hole">5</td>
+<td class="highlight-hole flash-hole">3</td><td>4</td><td>4</td><th class="highlight-hole flash-hole">5</td><td>4</td><td>4</td>
+        <td>36</td>
+      </tr>
+      <tr class="white">
+        <td><strong>White</strong></td>
+        <td>325</td><th class="highlight-hole flash-hole">190</td><td class="highlight-hole flash-hole">600</td>
+<td class="highlight-hole flash-hole">150</td><td>320</td><td>325</td><th class="highlight-hole flash-hole">480</td><td>300</td><td>415</td>
+        <td>3,105</td>
+      </tr>
+      <tr class="yellow">
+        <td><strong>Yellow</strong></td>
+        <td>263</td><th class="highlight-hole flash-hole">181</td><td class="highlight-hole flash-hole">412</td>
+<td class="highlight-hole flash-hole">132</td><td>319</td><td>286</td><th class="highlight-hole flash-hole">358</td><td>270</td><td>335</td>
+        <td>2,556</td>
+      </tr>
+    </table>
+
+    <!-- BACK 9 -->
+    <h4>Back 9</h4>
+    <table>
+      <tr>
+        <th>Hole</th>
+        <th>10</th><td class="highlight-hole flash-hole">11</td><th>12</th><th>13</th><th class="highlight-hole flash-hole">14</th><td class="highlight-hole flash-hole">15</td><th>16</th><th class="highlight-hole flash-hole">17</th><th>18</th>
+        <th>In</th>
+      </tr>
+      <tr>
+        <td><strong>Par</strong></td>
+        <td>4</td><td class="highlight-hole flash-hole">3</td><td>4</td><td>4</td><th class="highlight-hole flash-hole">3</td><td class="highlight-hole flash-hole">5</td><td>4</td><th class="highlight-hole flash-hole">5</td><td>4</td>
+        <td>36</td>
+      </tr>
+      <tr class="white">
+        <td><strong>White</strong></td>
+        <td>290</td><td class="highlight-hole flash-hole">155</td><td>300</td><td>355</td><th class="highlight-hole flash-hole">185</td><td class="highlight-hole flash-hole">445</td><td>420</td><th class="highlight-hole flash-hole">435</td><td>385</td>
+        <td>2,970</td>
+      </tr>
+      <tr class="yellow">
+        <td><strong>Yellow</strong></td>
+        <td>263</td><td class="highlight-hole flash-hole">125</td><td>286</td><td>348</td><th class="highlight-hole flash-hole">100</td><td class="highlight-hole flash-hole">335</td><td>410</td><th class="highlight-hole flash-hole">300</td><td>377</td>
+        <td>2,544</td>
+      </tr>
+    </table>
+
+    <p style="margin-top:15px;font-size:14px;">
+      Course Par: 72 | Tee Options: White / Yellow
+    </p>
+  </section>
+
+</main>
+
+<footer>
+  © Presidents Cup Golf Outing
+</footer>
+
+<!-- COUNTDOWN SCRIPT -->
+<script>
+const eventStart = new Date("May 23, 2026 00:00:00").getTime();
+const eventEnd = new Date("May 25, 2026 00:00:00").getTime();
+
+const timerElement = document.getElementById("timer");
+
+function updateCountdown() {
+  const now = new Date().getTime();
+
+  if (now < eventStart) {
+    const distance = eventStart - now;
+    const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+    const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+    timerElement.innerHTML = `<span class="timer-red">Starts in</span> ${days}d ${hours}h ${minutes}m ${seconds}s`;
+  } else if (now >= eventStart && now < eventEnd) {
+    const distance = eventEnd - now;
+    const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+    const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+    const currentDay = now < (eventStart + 24*60*60*1000) ? 1 : 2;
+    timerElement.innerHTML = `<span class="timer-green">Day ${currentDay}</span> | Ends in ${hours}h ${minutes}m ${seconds}s`;
+  } else {
+    timerElement.innerHTML = "<span class='timer-red'>The Presidents Cup has ended!</span>";
+    clearInterval(countdownInterval);
+  }
+}
+
+const countdownInterval = setInterval(updateCountdown, 1000);
+updateCountdown();
+</script>
+
+<script>
+function toggleRules(btn) {
+  const wrapper = btn.parentElement;
+  wrapper.classList.toggle("active");
+}
+</script>
+
+
+</body>
+</html>
+
+
+
+
+
+
+
+
